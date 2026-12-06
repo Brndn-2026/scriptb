@@ -1,0 +1,8 @@
+gui create window ScriptB Canvas
+gui create canvas #canvas
+gui pos #canvas 50% 50%
+gui canvas #canvas rectangle 20 20 300 220 blue lightblue
+gui canvas #canvas oval 100 70 220 190 red pink
+gui canvas #canvas line 20 220 300 20 green 3
+gui canvas #canvas text 160 240 darkgreen Drawing complete
+gui run

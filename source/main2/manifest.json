@@ -1,0 +1,13 @@
+{
+    "format": "SCRIPTB_LIBRARY",
+    "version": 1,
+    "name": "main",
+    "functions": {
+        "main.hi": {
+            "args": [],
+            "code": [
+                "print hello"
+            ]
+        }
+    }
+}

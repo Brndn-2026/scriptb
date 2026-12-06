@@ -7,8 +7,8 @@ currently being supported with security updates.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| >1.2.x  | :white_check_mark: |
-| <1.2.x  | :x:                |
+| <2.0    | :x:                |
+| >2.0    | :white_check_mark: |
 --------------------------------
 
 ## Reporting a Vulnerability
@@ -16,7 +16,7 @@ currently being supported with security updates.
 To report a vulnerability:
 - Go to Issues
 - Click New issue
-- Put the name of the vulnerability as the title
+- Put the name of the Vulnerability as the title
 - The discription is the vulnerability
 - Lable is Vulnerability
 - click create

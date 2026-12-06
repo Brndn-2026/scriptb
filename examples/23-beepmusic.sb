@@ -1,0 +1,4 @@
+print Enter a short HTTPS audio or YouTube URL.
+print The program will approximate its pitch using Windows beeps.
+inputvar music_url Audio URL:
+beepmusic !getvar music_url!

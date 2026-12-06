@@ -1,0 +1,5 @@
+setvar score 10
+print Your score is !getvar score!
+increment score
+add score 5
+print Updated score: !getvar score!

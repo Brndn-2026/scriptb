@@ -1,0 +1,6 @@
+print The Three Doors
+print You are in a room with three doors: red, blue, and green.
+inputvar door Which door do you open?
+if !getvar door! == red print The red door opens into a sunny garden. You win!
+if !getvar door! == blue print The blue door opens into a library full of books. Nice find!
+if !getvar door! == green print The green door opens into a quiet forest. Adventure awaits!

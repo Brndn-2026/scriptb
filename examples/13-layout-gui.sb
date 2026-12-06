@@ -1,0 +1,11 @@
+gui create window ScriptB Layout
+gui window size 800x600
+gui window center
+gui window topmost false
+gui create frame #panel
+gui pos #panel 50% 50% 500 300
+gui create text Styled text #styled
+gui style #styled fontsize 20
+gui style #styled foreground blue
+gui pos #styled 50% 50%
+gui run

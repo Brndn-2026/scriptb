@@ -1,0 +1,14 @@
+gui create window ScriptB Dialogs
+gui create button Choose file #file
+gui pos #file 30% 30%
+gui create button Choose folder #folder
+gui pos #folder 70% 30%
+gui create button Choose color #color
+gui pos #color 30% 50%
+gui create button Show message #message
+gui pos #message 70% 50%
+gui bind #file click gui dialog openfile
+gui bind #folder click gui dialog folder
+gui bind #color click gui dialog color
+gui bind #message click gui dialog message Hello from ScriptB
+gui run

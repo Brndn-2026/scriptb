@@ -1,0 +1,6 @@
+upper scriptb is fun
+lower SCRIPTB IS FUN
+title scriptb language
+len Hello
+substr ScriptB 0 6
+replace Hello World Hello ScriptB

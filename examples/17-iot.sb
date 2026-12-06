@@ -1,0 +1,5 @@
+print Configure IOT_API in source/config.py before running this example.
+print Example connection command:
+connectiot 1234
+print Example send command:
+senddataiot hello

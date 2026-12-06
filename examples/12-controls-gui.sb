@@ -1,0 +1,13 @@
+gui create window ScriptB Controls
+gui window size 700x500
+gui create text Choose some options #heading
+gui pos #heading 50% 10%
+gui create entry Your name #name
+gui pos #name 50% 25%
+gui create checkbox Subscribe #subscribe
+gui pos #subscribe 50% 40%
+gui create dropdown Small|Medium|Large #size
+gui pos #size 50% 55%
+gui create button Submit #submit
+gui pos #submit 50% 70%
+gui run

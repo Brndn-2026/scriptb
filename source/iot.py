@@ -1,111 +1,106 @@
+from urllib.parse import unquote, urlsplit
+
 import requests
+import config
+
+connected_to_iot = False
+id2 = 0
+data3 = {}
 
 
-BASE_URL = "https://api-wlzt.onrender.com"
-_session = requests.Session()
+def connect(key: str | int, timeout: tuple[float, float] = (5.0, 60.0)) -> dict:
+    global connected_to_iot, id2, data3
+
+    url = f"{config.IOT_API.rstrip('/')}/connect"
+    payload = {"scriptb": True, "connect_key": key}
+
+    try:
+        response = requests.post(url, json=payload, timeout=timeout)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        connected_to_iot = False
+        raise RuntimeError(f"Failed to connect to IoT API at {url}") from exc
+
+    parsed = response.json() if response.content else {}
+    if not isinstance(parsed, dict):
+        connected_to_iot = False
+        raise ValueError("Expected JSON object from connect endpoint")
+
+    data3 = parsed
+    id2 = data3.get("id", 0)
+    connected_to_iot = True
+    return data3
 
 
-def fetch(path, method="GET", body=None, **kwargs):
-    """Send a request to ScriptB IoT and return its decoded response."""
-    url = path if path.startswith(("http://", "https://")) else f"{BASE_URL}{path}"
-    response = _session.request(method, url, json=body, timeout=30, **kwargs)
-    response.raise_for_status()
+def senddata(data, timeout: tuple[float, float] = (5.0, 30.0)) -> dict | str:
+    if not connected_to_iot:
+        return "IOTNOTCONNECTED"
+
+    url = config.IOT_API.rstrip("/")
+    payload = {"id3": id2, "data2": data}
+
+    try:
+        response = requests.post(url, json=payload, timeout=timeout)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Failed to send data to IoT API at {url}") from exc
+
+    return response.json() if response.content else {"status": response.status_code}
+
+def getdata(name):
+    if not connected_to_iot:
+        return "IOTNOTCONNECTED"
+
+    url = config.IOT_API.rstrip("/")
+    
+    try:
+        response = requests.post(url, {"id": id2, "name": name})
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise RuntimeError(f"Failed to send data to IoT API at {url}") from exc
+    
+    return response.json() if response.content else {"status": response.status_code}
+
+
+def fetch(method: str, endpoint: str, payload=None, timeout: tuple[float, float] = (5.0, 30.0)):
+    """Make a GET or POST request to a relative path on the configured IoT API."""
+    base_url = config.IOT_API.rstrip("/")
+    if not base_url:
+        raise ValueError("Configure IOT_API before using fetchiot.")
+
+    parsed_endpoint = urlsplit(endpoint)
+    if parsed_endpoint.scheme or parsed_endpoint.netloc or parsed_endpoint.fragment:
+        raise ValueError("IoT fetch only accepts a relative API path.")
+    decoded_path = unquote(parsed_endpoint.path)
+    if "\\" in decoded_path or any(part == ".." for part in decoded_path.split("/")):
+        raise ValueError("IoT fetch path contains an invalid traversal segment.")
+    if method not in ("get", "post"):
+        raise ValueError("IoT fetch supports only GET and POST.")
+
+    url = f"{base_url}/{parsed_endpoint.path.lstrip('/')}"
+    if parsed_endpoint.query:
+        url = f"{url}?{parsed_endpoint.query}"
+
+    try:
+        if method == "get":
+            response = requests.get(
+                url,
+                params={"id": id2} if connected_to_iot else None,
+                timeout=timeout,
+            )
+        else:
+            request_payload = payload if payload is not None else {}
+            if connected_to_iot and isinstance(request_payload, dict):
+                request_payload.setdefault("id", id2)
+            response = requests.post(url, json=request_payload, timeout=timeout)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        raise RuntimeError(f"IoT {method.upper()} request failed for {url}") from exc
 
     if not response.content:
-        return None
+        return {"status": response.status_code}
 
-    content_type = response.headers.get("content-type", "")
-    if "application/json" in content_type:
+    try:
         return response.json()
-    return response.text
-
-
-def init(email, password):
-    """
-    Initializes the IoT system with the provided email and password.
-    
-    Args:
-        email (str): The user's email address.
-        password (str): The user's password.
-    
-    Raises:
-        Exception: If there is an error during initialization.
-    """
-    if not isinstance(email, str) or not email.strip():
-        raise ValueError("email must be a non-empty string")
-    if not isinstance(password, str) or not password:
-        raise ValueError("password must be a non-empty string")
-
-    global email2, password2
-    email2 = email
-    password2 = password
-
-    try:
-        print(f"Initializing IoT with email: {email}")
-        return fetch(
-            "/api/login",
-            method="POST",
-            body={"email": email, "password": password},
-        )
-    except requests.RequestException as error:
-        raise RuntimeError(f"Failed to log in to ScriptB IoT: {error}") from error
-
-
-def senddata(data, email=None, password=None):
-    """
-    Sends data to the ScriptB IoT system.
-    
-    Args:
-        data (dict): The data to be sent.
-    
-    Raises:
-        Exception: If there is an error during data transmission.
-    """
-    if not isinstance(data, dict):
-        raise ValueError("data must be a dictionary")
-
-    return savedata(data, email=email, password=password)
-
-
-def savedata(data, email=None, password=None):
-    """Save data for a specific ScriptB IoT user."""
-    email = email if email is not None else globals().get("email2")
-    password = password if password is not None else globals().get("password2")
-
-    if not isinstance(data, dict):
-        raise ValueError("data must be a dictionary")
-    if not isinstance(email, str) or not email.strip():
-        raise ValueError("email must be a non-empty string")
-    if not isinstance(password, str) or not password:
-        raise ValueError("password must be a non-empty string")
-
-    try:
-        response = fetch(
-            "/api/savedata",
-            method="POST",
-            body={"email": email, "password": password, "data": data},
-        )
-        return response.get("data") if isinstance(response, dict) else response
-    except requests.RequestException as error:
-        raise RuntimeError(f"Failed to save data to ScriptB IoT: {error}") from error
-
-
-def getdata(email=None, password=None):
-    """Retrieve data for a specific ScriptB IoT user."""
-    email = email if email is not None else globals().get("email2")
-    password = password if password is not None else globals().get("password2")
-
-    if not isinstance(email, str) or not email.strip():
-        raise ValueError("email must be a non-empty string")
-    if not isinstance(password, str) or not password:
-        raise ValueError("password must be a non-empty string")
-
-    try:
-        response = fetch(
-            "/api/getdata",
-            method="POST",
-            body={"email": email, "password": password},
-        )
-        return response.get("data") if isinstance(response, dict) else response
-    except requests.RequestException as error:
-        raise RuntimeError(f"Failed to retrieve data from ScriptB IoT: {error}") from error
+    except ValueError:
+        return response.text

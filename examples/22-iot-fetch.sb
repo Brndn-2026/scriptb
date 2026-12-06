@@ -1,0 +1,6 @@
+print Configure IOT_API in source/config.py first.
+print Connect to the IoT service before making requests if it requires a device ID.
+print This GET targets a path relative to IOT_API:
+print !fetchiot get status!
+print This POST sends JSON to a relative IoT API path:
+print !fetchiot post readings '{"temperature": 22.5}'!
