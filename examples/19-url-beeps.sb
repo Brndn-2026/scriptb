@@ -1,0 +1,6 @@
+print URL Tone Encoder
+print Each ASCII character becomes a short tone with a unique frequency.
+inputvar url Enter a URL:
+print Encoding the URL as tones now.
+beeptext !getvar url!
+print Finished. Supported on Windows, up to 256 ASCII characters.

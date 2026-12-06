@@ -1,0 +1,7 @@
+gui create window ScriptB Welcome
+gui create text Welcome to ScriptB #title
+gui style #title fontsize 24
+gui pos #title 50% 40%
+gui create button Continue #button
+gui pos #button 50% 55%
+gui run

@@ -1,0 +1,7 @@
+print Today
+date %Y-%m-%d
+print Time
+time
+datetime
+wait 1
+print One second has passed

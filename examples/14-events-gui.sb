@@ -1,0 +1,9 @@
+gui create window ScriptB Events
+gui create entry Type here #entry
+gui pos #entry 50% 35%
+gui create button Click me #button
+gui pos #button 50% 55%
+gui bind #button click print The button was clicked
+gui bind #entry return print Enter was pressed
+gui bind #entry change print Entry text changed
+gui run

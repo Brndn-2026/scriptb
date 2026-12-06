@@ -1,0 +1,4 @@
+if 5 > 3 print Five is greater than three
+if 2 >= 2 print Two is equal to or greater than two
+if ScriptB == ScriptB print The names match
+if ScriptB contains Script print Script was found

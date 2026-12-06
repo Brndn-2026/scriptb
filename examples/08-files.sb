@@ -1,0 +1,8 @@
+writefile example-output.txt Created with ScriptB
+print File contents:
+print !readfile example-output.txt!
+appendfile example-output.txt / Appended text
+print Updated contents:
+print !readfile example-output.txt!
+fileexists example-output.txt
+listdir .

@@ -1,0 +1,4 @@
+print Playing a Windows beep
+beep 800 200
+wait 0.25
+beep 1000 300

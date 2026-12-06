@@ -1,0 +1,99 @@
+2026-11-29 08:09:35 - Library 'main' imported successfully.
+2026-11-29 08:09:35 - Error executing command (line 3): Function 'main.hello' does not exist.
+2026-11-29 08:09:35 - Execution stopped at line 3
+2026-11-29 08:10:19 - Library 'main' imported successfully.
+2026-11-29 08:10:19 - hello
+2026-11-29 08:10:19 - OK
+2026-12-06 16:06:07 - Error executing command: print requires a message.
+2026-12-06 16:06:24 - 40.5
+2026-12-06 16:18:33 - Exiting program
+2026-12-06 16:19:43 - Error executing command: Unknown command 'runfile'
+2026-12-06 16:23:35 - ScriptB Commands
+2026-12-06 16:23:35 - Core:
+2026-12-06 16:23:35 -   print <message>
+2026-12-06 16:23:35 -   setvar <name> <value>
+2026-12-06 16:23:35 -   getvar <name>
+2026-12-06 16:23:35 -   increment <name> [amount]
+2026-12-06 16:23:35 -   decrement <name> [amount]
+2026-12-06 16:23:35 -   add|sub|mul|div <name> <number>
+2026-12-06 16:23:35 -   random <minimum> <maximum>
+2026-12-06 16:23:35 -   calc <safe math expression>
+2026-12-06 16:23:35 -   len|upper|lower|title <text>
+2026-12-06 16:23:35 -   substr <text> <start> [length]
+2026-12-06 16:23:35 -   replace <text> <find> <with>
+2026-12-06 16:23:35 -   contains|startswith|endswith <text> <part>
+2026-12-06 16:23:35 -   concat <text> <text>...
+2026-12-06 16:23:35 -   if <left> <==|!=|>|>=|<|<=|contains> <right> <command>
+2026-12-06 16:23:35 -   import <library>
+2026-12-06 16:23:35 -   call <library.function> <args>
+2026-12-06 16:23:35 -   repeat <count> <command[/command]>
+2026-12-06 16:23:35 -   wait <seconds>
+2026-12-06 16:23:35 -   date [format]
+2026-12-06 16:23:35 -   time
+2026-12-06 16:23:35 -   datetime
+2026-12-06 16:23:35 -   readfile <path>
+2026-12-06 16:23:35 -   runfile <path.sb> (runs another ScriptB file)
+2026-12-06 16:23:35 -   writefile <path> <text>
+2026-12-06 16:23:35 -   appendfile <path> <text>
+2026-12-06 16:23:35 -   listdir [path]
+2026-12-06 16:23:35 -   fileexists <path>
+2026-12-06 16:23:35 -   mkdir <path>
+2026-12-06 16:23:35 -   removefile <path>
+2026-12-06 16:23:35 -   input <prompt>
+2026-12-06 16:23:35 -   inputvar <name> <prompt>
+2026-12-06 16:23:35 -   beep [frequency] [duration]
+2026-12-06 16:23:35 -   beeptext <text> (Windows, max 256 ASCII characters)
+2026-12-06 16:23:35 -   beepmusic <https-url> (Windows; converts short audio into tone notes)
+2026-12-06 16:23:35 -   connectiot <key> | senddataiot <data> | getdataiot <name>
+2026-12-06 16:23:35 -   fetchiot get <relative-api-path>
+2026-12-06 16:23:35 -   fetchiot post <relative-api-path> [JSON body]
+2026-12-06 16:23:35 -     Fetch routes are limited to the configured IOT_API.
+2026-12-06 16:23:35 -   deletelogs
+2026-12-06 16:23:35 -   help | guihelp | acchelp
+2026-12-06 16:23:35 - 
+2026-12-06 16:23:35 - GUI setup:
+2026-12-06 16:23:35 -   gui create window [title]
+2026-12-06 16:23:35 -   gui create <type> [text] [#id]
+2026-12-06 16:23:35 -   GUI types: text, button, entry, textbox, checkbox, radio
+2026-12-06 16:23:35 -   dropdown, slider, progress, frame, canvas, list, separator
+2026-12-06 16:23:35 -   gui run | gui close
+2026-12-06 16:23:35 -   gui platformer (play the built-in platform game)
+2026-12-06 16:23:35 - 
+2026-12-06 16:23:35 - GUI layout:
+2026-12-06 16:23:35 -   gui pos <id> <x> <y> [width height]
+2026-12-06 16:23:36 -   gui move <id> <x> <y>
+2026-12-06 16:23:36 -   gui size <id> <width> <height>
+2026-12-06 16:23:36 -   gui hide <id> | gui show <id>
+2026-12-06 16:23:36 -   gui remove <id> | gui clear <id>
+2026-12-06 16:23:36 - 
+2026-12-06 16:23:36 - GUI content:
+2026-12-06 16:23:36 -   gui settext <id> <text>
+2026-12-06 16:23:36 -   gui append <id> <text>
+2026-12-06 16:23:36 -   gui get <id>
+2026-12-06 16:23:36 -   gui set <id> <value>
+2026-12-06 16:23:36 -   gui list
+2026-12-06 16:23:36 - 
+2026-12-06 16:23:36 - GUI appearance:
+2026-12-06 16:23:36 -   gui style <id> <foreground|background|font|fontsize|padding|anchor|cursor> <value>
+2026-12-06 16:23:36 -   gui background <color>
+2026-12-06 16:23:36 -   gui enable <id> | gui disable <id>
+2026-12-06 16:23:36 -   gui focus <id>
+2026-12-06 16:23:36 -   gui cursor <id> <cursor>
+2026-12-06 16:23:36 - 
+2026-12-06 16:23:36 - GUI window:
+2026-12-06 16:23:36 -   gui window title <text>
+2026-12-06 16:23:36 -   gui window size|geometry <800x600>
+2026-12-06 16:23:36 -   gui window center|resize <true|false> <true|false>
+2026-12-06 16:23:36 -   gui window alpha <0.0-1.0> | topmost <true|false>
+2026-12-06 16:23:36 -   gui window fullscreen <true|false> | minimize | maximize | restore
+2026-12-06 16:23:36 - 
+2026-12-06 16:23:36 - GUI events and dialogs:
+2026-12-06 16:23:36 -   gui bind <id> <click|right|enter|leave|key|return|change> <ScriptB command>
+2026-12-06 16:23:36 -   gui dialog <openfile|savefile|folder|color|message|question> [text]
+2026-12-06 16:23:36 -   gui clipboard get|set|clear [text]
+2026-12-06 16:23:36 -   gui canvas <id> <line|rectangle|oval|text|delete> ...
+2026-12-06 16:23:36 - 
+2026-12-06 16:23:36 - GUI utilities:
+2026-12-06 16:23:36 -   gui refresh | gui wait <seconds>
+2026-12-06 16:23:36 -   exit
+2026-12-06 16:24:08 - Error executing command: runfile only runs files ending in .sb.

@@ -1,1 +1,0 @@
-bscript.exe main.bscript

@@ -1,0 +1,5 @@
+print Starting the ScriptB platformer!
+print Use A/D or the arrow keys to move.
+print Press W, Up, or Space to jump.
+print Jump across the platforms, collect coins, and reach the red flag.
+gui platformer

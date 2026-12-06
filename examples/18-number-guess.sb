@@ -1,0 +1,8 @@
+print Number Guess Challenge
+print Guess a number from 1 to 10.
+setvar secret !random 1 10!
+inputvar guess Your guess:
+if !getvar guess! == !getvar secret! print Correct! You guessed it!
+if !getvar guess! < !getvar secret! print Too low. Run it again and try higher.
+if !getvar guess! > !getvar secret! print Too high. Run it again and try lower.
+print The secret number was !getvar secret!

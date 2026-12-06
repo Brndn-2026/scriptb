@@ -1,0 +1,3 @@
+print Running the helper script next to this file.
+runfile 25-runfile-helper.sb
+print Back in the main script.

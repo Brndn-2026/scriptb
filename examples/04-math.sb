@@ -1,0 +1,6 @@
+calc 2 + 3 * 4
+setvar score 10
+mul score 3
+random 1 100
+print A square root:
+calc sqrt(81)
