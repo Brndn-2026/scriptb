@@ -1,4 +1,3 @@
-import main
-
-call main.hi
-print OK
+reverse hello
+reverse ScriptB
+reverse

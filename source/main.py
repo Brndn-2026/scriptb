@@ -436,6 +436,16 @@ def runcommand(command_line, line_number=None):
             logger.log(message)
             return message
 
+                # REVERSE
+        elif command == "reverse":
+
+
+            message = " ".join(args)
+            result = message[::-1]
+
+            logger.log(result)
+            return result
+
         # HELP
         elif command == "help":
 
