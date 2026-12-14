@@ -97,3 +97,13 @@
 2026-12-06 16:23:36 -   gui refresh | gui wait <seconds>
 2026-12-06 16:23:36 -   exit
 2026-12-06 16:24:08 - Error executing command: runfile only runs files ending in .sb.
+2026-12-06 16:52:14 - olleh
+2026-12-06 16:52:14 - BtpircS
+2026-12-06 16:52:14 - !dnammoc tsrif ym gnikam ma I
+2026-12-06 16:55:08 - olleh
+2026-12-06 16:55:08 - BtpircS
+2026-12-06 16:55:08 - Error executing command (line 3): reverse requires a message.
+2026-12-06 16:55:08 - Execution stopped at line 3
+2026-12-06 16:55:28 - olleh
+2026-12-06 16:55:28 - BtpircS
+2026-12-06 16:55:28 - 
