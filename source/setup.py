@@ -972,5 +972,9 @@ root.after(
 
 
 # Launch GUI
+def launch_gui():
+    root.mainloop()
 
-root.mainloop()
+
+if __name__ == "__main__":
+    launch_gui()

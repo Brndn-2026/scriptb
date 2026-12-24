@@ -1,3 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 source/build/** linguist-generated=true
+build/** linguist-generated=true
+source/studio/build/** linguist-generated=true
