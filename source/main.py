@@ -547,7 +547,6 @@ def runcommand(command_line, line_number=None):
             logger.log("--------------------------------")
             logger.log(f"Github Repository: {config.GITHUB_REPO}")
             logger.log(f"Website: {config.WEBSITE}")
-            logger.log(f"IoT Website: {config.IOT_WEBSITE}")
             logger.log("--------------------------------")
 
         # SET VARIABLE
