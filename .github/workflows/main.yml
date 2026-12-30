@@ -1,0 +1,58 @@
+name: Build Windows Executables
+
+on:
+  push:
+    tags:
+      - 'v*' # Automatically runs when you push a tag like v2.1
+  workflow_dispatch: # Also lets you click "Run workflow" manually in the Actions tab
+
+permissions:
+  contents: write # Allows the workflow to upload .exe files to your GitHub Release
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Set up MSVC C++ Compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile Custom PyInstaller Bootloader
+        run: |
+          pip install wheel setuptools
+          curl -L https://github.com -o pyinstaller.zip
+          Expand-Archive pyinstaller.zip -DestinationPath .
+          cd pyinstaller-6.22.3/bootloader
+          python ./waf all
+          cd ..
+          pip install .
+
+      - name: Install Project Dependencies
+        run: |
+          if (Test-Path requirements.txt) { pip install -r requirements.txt }
+
+      - name: Build Executables
+        run: |
+          # Update the paths below if your entry scripts are in a subfolder like source/
+          pyinstaller --onefile --windowed --name scriptb source/scriptb.py
+          pyinstaller --onefile --windowed --name studio source/studio.py
+
+      - name: Upload Artifacts for Manual Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-Executables
+          path: dist/*.exe
+
+      - name: Attach to GitHub Release (if triggered by a tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
