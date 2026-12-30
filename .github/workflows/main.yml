@@ -43,9 +43,9 @@ jobs:
 
       - name: Build Executables
         run: |
-          # Update the paths below if your entry scripts are in a subfolder like source/
-          pyinstaller --onefile --windowed --name scriptb source/scriptb.py
-          pyinstaller --onefile --windowed --name studio source/studio.py
+          pyinstaller --onefile --paths source --name scriptb source/main.py
+          pyinstaller --onefile --windowed --paths source --paths source/studio --name studio source/studio/main.py
+
 
       - name: Upload Artifacts for Manual Download
         uses: actions/upload-artifact@v4
