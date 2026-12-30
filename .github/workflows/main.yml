@@ -45,7 +45,7 @@ jobs:
         run: |
           pyinstaller --onefile --paths source --name scriptb source/main.py
           pyinstaller --onefile --paths source --paths source/studio --name studio source/studio/main.py
-          pyinstaller --onefile --windowed --paths source --name installer installer.py
+          pyinstaller --onefile --windowed --paths source --name installer setup.py
 
 
       - name: Upload Artifacts for Manual Download
