@@ -27,13 +27,15 @@ jobs:
 
       - name: Compile Custom PyInstaller Bootloader
         run: |
-            pip install wheel setuptools
-            pip download --no-binary :all: --no-deps pyinstaller -d .
-            tar -xf pyinstaller-*.tar.gz
-            cd pyinstaller-*/bootloader
-            python ./waf all
-            cd ..
-            pip install .
+          pip install wheel setuptools
+          pip download --no-binary :all: --no-deps pyinstaller -d .
+          $archive = (Get-Item "pyinstaller-*.tar.gz").Name
+          tar -xf $archive
+          cd pyinstaller-*/bootloader
+          python ./waf all
+          cd ..
+          pip install .
+
 
       - name: Install Project Dependencies
         run: |
