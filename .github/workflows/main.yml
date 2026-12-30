@@ -27,13 +27,13 @@ jobs:
 
       - name: Compile Custom PyInstaller Bootloader
         run: |
-          pip install wheel setuptools
-          curl -L https://github.com -o pyinstaller.zip
-          Expand-Archive pyinstaller.zip -DestinationPath .
-          cd pyinstaller-6.22.3/bootloader
-          python ./waf all
-          cd ..
-          pip install .
+            pip install wheel setuptools
+            pip download --no-binary :all: --no-deps pyinstaller -d .
+            tar -xf pyinstaller-*.tar.gz
+            cd pyinstaller-*/bootloader
+            python ./waf all
+            cd ..
+            pip install .
 
       - name: Install Project Dependencies
         run: |
