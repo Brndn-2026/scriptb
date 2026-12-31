@@ -1,5 +1,8 @@
 # ScriptB
 
+##Note:
+When you download the studio, scriptb or installer it may say This file is not commoly downloaded (or something like that) just press allow
+
 ScriptB is a small, Python-based command language for beginners and hobbyists who want to try short scripts and simple automation without starting with a larger programming environment.
 
 ## Try it on Windows
