@@ -44,7 +44,7 @@ jobs:
       - name: Build Executables
         run: |
           pyinstaller --onefile --paths source --name scriptb source/main.py
-          pyinstaller --onefile --windowed --paths source --name installer setup.py
+          pyinstaller --onefile --windowed --paths source --name installer source/setup.py
           pyinstaller --onefile --paths source --paths source/studio --name studio source/studio/main.py
 
 
